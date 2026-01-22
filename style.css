@@ -1,0 +1,288 @@
+body {
+    background-color: #f0f0f0;
+    /* Fundo cinza pra destacar a folha */
+    margin: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.folha-a4 {
+    background-color: white;
+    width: 210mm;
+    /* Largura A4 */
+    min-height: 297mm;
+    padding: 10mm;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    color: #333;
+}
+
+h1.main-title {
+    text-align: center;
+    font-size: 14px;
+    color: #2c5282;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid #2c5282;
+    margin-bottom: 10px;
+    padding-bottom: 2px;
+    gap: 15px;
+    /* Mesmo gap do grid-container */
+}
+
+.header-block {
+    flex: 1;
+    /* Ocupa o mesmo espaço que .coluna */
+    display: flex;
+    font-size: 10px;
+    font-weight: bold;
+    color: #000;
+}
+
+/* Classes para imitar as colunas da tabela */
+.h-nome {
+    width: 65%;
+    /* Mesma largura do td.nome */
+}
+
+.h-quant {
+    width: 15%;
+    /* Mesma largura do td.quant */
+    text-align: center;
+    /* Mesmo alinhamento */
+}
+
+.h-preco {
+    width: 20%;
+    /* Mesma largura do td.preco */
+    text-align: right;
+    /* Mesmo alinhamento */
+}
+
+/* --- AJUSTES MOBILE (MANTENDO O ALINHAMENTO) --- */
+@media screen and (max-width: 768px) {
+    .header-row {
+        gap: 0;
+    }
+
+    /* Esconde o bloco da direita no celular, pois as tabelas empilham */
+    .right-block {
+        display: none;
+    }
+
+    /* Ajuste fino das larguras no mobile pra bater com o CSS mobile da tabela */
+    .h-nome {
+        width: 55%;
+    }
+
+    .h-quant {
+        width: 20%;
+    }
+
+    .h-preco {
+        width: 25%;
+    }
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid #2c5282;
+    margin-bottom: 10px;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+.grid-container {
+    display: flex;
+    gap: 15px;
+    /* Espaço entre as duas colunas principais */
+}
+
+.coluna {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilo das Tabelas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+    font-size: 11px;
+}
+
+/* Cabeçalhos das Categorias (Azul Claro) */
+.section-header {
+    background-color: #e6f0ff;
+    border-top: 1px solid #99c2ff;
+    border-bottom: 1px solid #99c2ff;
+    color: #003366;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 4px;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* Sub-categorias (Reforce, Volume, etc) */
+.sub-header td {
+    font-weight: bold;
+    background-color: #f9f9f9;
+    padding-top: 5px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid #ccc;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+tr.item-row td {
+    border-bottom: 1px solid #eee;
+    padding: 3px 2px;
+    vertical-align: bottom;
+}
+
+/* Colunas específicas */
+td.nome {
+    text-align: left;
+    width: 65%;
+}
+
+td.quant {
+    text-align: center;
+    width: 15%;
+    font-size: 10px;
+    color: #555;
+}
+
+td.preco {
+    text-align: right;
+    width: 20%;
+    font-weight: bold;
+}
+
+
+
+/* Ajuste fino para Indaco */
+.indaco-section {
+    margin-top: 10px;
+    border-top: 2px solid #b3a886;
+    /* Cor meio dourada/bege do Indaco */
+}
+
+.indaco-header {
+    background-color: #fdfae8;
+    color: #5c5538;
+    border-color: #eaddb6;
+}
+
+/* --- RESPONSIVIDADE PARA CELULAR (MOBILE) --- */
+@media screen and (max-width: 768px) {
+
+    /* Tira a centralização e o fundo cinza pra aproveitar a tela toda do cel */
+    body {
+        display: block;
+        margin: 0;
+        background-color: white;
+    }
+
+    /* A folha deixa de ter largura fixa e se adapta */
+    .folha-a4 {
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+        box-shadow: none;
+        /* Tira a sombra pra ficar clean no mobile */
+    }
+
+    /* Aqui é o pulo do gato: empilha as colunas verticalmente */
+    .grid-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    /* AJUSTE DO CABEÇALHO (QUANT. / PREÇO) */
+    /* Como as colunas empilharam, a gente só precisa de UM "quant/preço" no topo */
+
+    .header-row {
+        padding: 0 5px;
+        /* Ajuste fino nas bordas */
+    }
+
+
+
+    /* Ajuste de largura das colunas da tabela pra não quebrar texto */
+    td.nome {
+        width: 55%;
+    }
+
+    td.quant {
+        width: 20%;
+    }
+
+    td.preco {
+        width: 25%;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 5mm;
+    }
+
+
+
+    body {
+        background-color: white;
+        margin: 0;
+        print-color-adjust: exact;
+        /* Tenta manter as cores de fundo (azul e bege) */
+        -webkit-print-color-adjust: exact;
+        zoom: 0.88;
+    }
+
+    .folha-a4 {
+        width: 100%;
+        max-width: none;
+        box-shadow: none;
+        /* Tira a sombra 3D */
+        margin: 0;
+        padding: 0;
+        border: none;
+    }
+
+    /* Ajustes finos pra caber numa folha só */
+    table {
+        font-size: 9pt;
+        /* Reduz um pouquinho a fonte da tabela */
+        margin-bottom: 5px;
+    }
+
+    .section-header {
+        padding: 2px;
+        font-size: 10pt;
+    }
+
+    h1.main-title {
+        font-size: 12pt;
+        margin-bottom: 5px;
+    }
+
+    .grid-container {
+        gap: 10px;
+    }
+
+    /* Evita quebra de linha no meio de um item */
+    tr {
+        page-break-inside: avoid;
+    }
+}
