@@ -4,6 +4,8 @@ body {
     margin: 20px;
     display: flex;
     justify-content: center;
+    font-family: "Bree Serif", serif;
+    font-style: normal;
 }
 
 .folha-a4 {
@@ -237,6 +239,7 @@ td.preco {
     @page {
         size: A4;
         margin: 5mm;
+        margin-top: 0;
     }
 
 
@@ -247,7 +250,7 @@ td.preco {
         print-color-adjust: exact;
         /* Tenta manter as cores de fundo (azul e bege) */
         -webkit-print-color-adjust: exact;
-        zoom: 0.88;
+        zoom: 0.76;
     }
 
     .folha-a4 {
